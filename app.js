@@ -14,6 +14,33 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* Mobile navigation */
+  var nav = document.getElementById("nav");
+  var toggle = document.querySelector(".bar__toggle");
+  if (nav && toggle && bar) {
+    var setNav = function (open) {
+      nav.classList.toggle("is-open", open);
+      bar.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    };
+    toggle.addEventListener("click", function () {
+      setNav(!nav.classList.contains("is-open"));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        setNav(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1020 && nav.classList.contains("is-open")) setNav(false);
+    });
+  }
+
   /* Menu tabs */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (tab) {
